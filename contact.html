@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакты — Тон</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">Тон<span>.</span></a>
+        <nav class="nav">
+          <a href="index.html">Главная</a>
+          <a href="services.html">Услуги</a>
+          <a href="contact.html" class="active">Контакты</a>
+        </nav>
+        <a href="contact.html" class="btn">Обсудить проект</a>
+      </div>
+    </header>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="hero-label">Контакты</div>
+        <h1>Давайте <em>познакомимся</em></h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <h2>Расскажите о проекте — мы ответим в течение <em>дня</em></h2>
+
+        <div class="contact-item">
+          <div class="label">Почта</div>
+          <div class="value"><a href="mailto:hello@ton.studio">hello@ton.studio</a></div>
+        </div>
+
+        <div class="contact-item">
+          <div class="label">Телефон</div>
+          <div class="value"><a href="tel:+79991234567">+7 (999) 123-45-67</a></div>
+        </div>
+
+        <div class="contact-item">
+          <div class="label">Студия</div>
+          <div class="value">Москва, ул. Никольская, 10</div>
+        </div>
+
+        <div class="socials">
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="Behance">Be</a>
+          <a href="#" aria-label="Instagram">Ig</a>
+        </div>
+      </div>
+
+      <form class="form reveal" id="contact-form" action="https://formspree.io/f/ТВОЙ_ID" method="POST">
+        <div class="form-group">
+          <label for="name">Ваше имя *</label>
+          <input type="text" id="name" name="name" required placeholder="Иван">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required placeholder="ivan@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="message">О проекте *</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Хочу сайт для..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Отправить заявку</button>
+        <p class="form-status" id="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Дизайн-бюро «Тон»</span>
+      <a href="contact.html">hello@ton.studio</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+      </div>
+    </section>
+  </body>
+</html>
