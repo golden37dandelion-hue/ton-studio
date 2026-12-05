@@ -22,17 +22,6 @@
           <a href="services.html">Услуги</a>
           <a href="contact.html">Контакты</a>
         </nav>
-        <button
-          class="burger"
-          id="burger"
-          type="button"
-          aria-label="Открыть меню"
-          aria-expanded="false"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
         <a href="contact.html" class="btn">Обсудить проект</a>
       </div>
     </header>
@@ -93,28 +82,40 @@
         </div>
         <div class="projects-grid">
           <div class="project-card reveal">
-            <img src="./images/heroimage.jpg" alt="Проект 1" />
+            <img
+              src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=900&q=80"
+              alt="Проект 1"
+            />
             <div class="project-overlay">
               <h3>Nord — архитектурное бюро</h3>
               <p>Айдентика · Сайт</p>
             </div>
           </div>
           <div class="project-card reveal">
-            <img src="./images/herosecond.jpg" alt="Проект 2" />
+            <img
+              src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=80"
+              alt="Проект 2"
+            />
             <div class="project-overlay">
               <h3>Соль — гастрономия</h3>
               <p>Брендинг · Упаковка</p>
             </div>
           </div>
           <div class="project-card reveal">
-            <img src="./images/herothird.jpg" alt="Проект 3" />
+            <img
+              src="https://images.unsplash.com/photo-1481277542470-605612bd2d61?w=900&q=80"
+              alt="Проект 3"
+            />
             <div class="project-overlay">
               <h3>Тихий дом — мебель</h3>
               <p>Веб-дизайн · Разработка</p>
             </div>
           </div>
           <div class="project-card reveal">
-            <img src="images/herofourth.jpg" alt="Проект 4" />
+            <img
+              src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?w=900&q=80"
+              alt="Проект 4"
+            />
             <div class="project-overlay">
               <h3>Форма — типография</h3>
               <p>Айдентика · Сайт</p>
@@ -164,85 +165,5 @@
     </footer>
 
     <script src="js/main.js"></script>
-    <!-- Модальное окно «Обсудить проект» -->
-    <div class="modal" id="project-modal" aria-hidden="true">
-      <div class="modal-overlay" data-close-modal></div>
-      <div
-        class="modal-window"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-      >
-        <button
-          class="modal-close"
-          type="button"
-          aria-label="Закрыть"
-          data-close-modal
-        >
-          &times;
-        </button>
-
-        <div class="modal-body" id="modal-form-wrap">
-          <h2 class="modal-title" id="modal-title">Обсудить проект</h2>
-          <form
-            class="modal-form"
-            id="modal-form"
-            action="https://formspree.io/f/ТВОЙ_ID"
-            method="POST"
-          >
-            <div class="form-group">
-              <label for="modal-name">Имя *</label>
-              <input
-                type="text"
-                id="modal-name"
-                name="name"
-                required
-                placeholder="Как к вам обращаться"
-              />
-            </div>
-            <div class="form-group">
-              <label for="modal-contact">Телефон или Telegram *</label>
-              <input
-                type="text"
-                id="modal-contact"
-                name="contact"
-                required
-                placeholder="+7... или @username"
-              />
-            </div>
-            <div class="form-group">
-              <label for="modal-task">Кратко о задаче *</label>
-              <textarea
-                id="modal-task"
-                name="task"
-                rows="4"
-                required
-                placeholder="Хочу сайт для..."
-              ></textarea>
-            </div>
-            <button type="submit" class="btn btn-full">Отправить</button>
-            <p class="form-status" id="modal-status"></p>
-          </form>
-        </div>
-
-        <div class="modal-body modal-success" id="modal-success" hidden>
-          <p class="modal-success-text">
-            Спасибо! Мы свяжемся с вами в ближайшее время
-          </p>
-          <button type="button" class="btn" data-close-modal>Закрыть</button>
-        </div>
-      </div>
-    </div>
-    <!-- Мобильное меню -->
-    <div class="mobile-menu" id="mobile-menu">
-      <nav class="mobile-nav">
-        <a href="index.html">Главная</a>
-        <a href="services.html">Услуги</a>
-        <a href="contact.html">Контакты</a>
-        <button type="button" class="btn mobile-cta" data-open-modal>
-          Обсудить проект
-        </button>
-      </nav>
-    </div>
   </body>
 </html>
