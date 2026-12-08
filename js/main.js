@@ -82,3 +82,161 @@ if (form) {
     }
   });
 }
+
+// ===== Модальное окно «Обсудить проект» =====
+(function () {
+  const modal = document.getElementById("project-modal");
+  if (!modal) return;
+
+  const formWrap = document.getElementById("modal-form-wrap");
+  const successBlock = document.getElementById("modal-success");
+  const modalForm = document.getElementById("modal-form");
+  const modalStatus = document.getElementById("modal-status");
+
+  // Ищем все кнопки, которые должны открывать окно.
+  // Мы используем атрибут data-open-modal, чтобы не зависеть от классов.
+  const openButtons = document.querySelectorAll("[data-open-modal]");
+
+  function openModal() {
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    // Сброс состояния формы через небольшую задержку (после анимации)
+    setTimeout(() => {
+      if (formWrap) formWrap.hidden = false;
+      if (successBlock) successBlock.hidden = true;
+      if (modalStatus) {
+        modalStatus.textContent = "";
+        modalStatus.className = "form-status";
+      }
+      if (modalForm) modalForm.reset();
+    }, 350);
+  }
+
+  // Открытие по кнопкам
+  openButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      // Не перехватываем клики по кнопкам внутри самого модального окна
+      if (btn.closest(".modal")) return;
+      e.preventDefault();
+      openModal();
+    });
+  });
+
+  // Закрытие по крестику, фону и кнопке «Закрыть»
+  modal.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", closeModal);
+  });
+
+  // Закрытие по Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) {
+      closeModal();
+    }
+  });
+
+  // Отправка формы
+  if (modalForm) {
+    modalForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("modal-name");
+      const contact = document.getElementById("modal-contact");
+      const task = document.getElementById("modal-task");
+      let valid = true;
+
+      [name, contact, task].forEach((f) => f.classList.remove("invalid"));
+
+      if (!name.value.trim()) {
+        name.classList.add("invalid");
+        valid = false;
+      }
+      if (!contact.value.trim()) {
+        contact.classList.add("invalid");
+        valid = false;
+      }
+      if (!task.value.trim() || task.value.trim().length < 5) {
+        task.classList.add("invalid");
+        valid = false;
+      }
+
+      if (!valid) {
+        modalStatus.textContent = "Проверьте выделенные поля.";
+        modalStatus.className = "form-status error";
+        return;
+      }
+
+      modalStatus.textContent = "Отправляем...";
+      modalStatus.className = "form-status";
+
+      try {
+        const res = await fetch(modalForm.action, {
+          method: "POST",
+          body: new FormData(modalForm),
+          headers: { Accept: "application/json" },
+        });
+
+        if (res.ok) {
+          // Показываем сообщение об успехе вместо формы
+          formWrap.hidden = true;
+          successBlock.hidden = false;
+        } else {
+          modalStatus.textContent = "Что-то пошло не так. Попробуйте позже.";
+          modalStatus.className = "form-status error";
+        }
+      } catch {
+        modalStatus.textContent = "Ошибка сети. Проверьте интернет.";
+        modalStatus.className = "form-status error";
+      }
+    });
+  }
+})();
+
+// ===== Бургер-меню =====
+(function () {
+  const burger = document.getElementById("burger");
+  const mobileMenu = document.getElementById("mobile-menu");
+  if (!burger || !mobileMenu) return;
+
+  // Теперь мы ищем и ссылки, и кнопку "Обсудить проект" внутри меню
+  const mobileElements = mobileMenu.querySelectorAll("a, button");
+
+  function closeMenu() {
+    mobileMenu.classList.remove("open");
+    burger.classList.remove("active");
+    burger.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("modal-open");
+  }
+
+  burger.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.contains("open");
+    if (isOpen) {
+      closeMenu();
+    } else {
+      mobileMenu.classList.add("open");
+      burger.classList.add("active");
+      burger.setAttribute("aria-expanded", "true");
+      document.body.classList.add("modal-open");
+    }
+  });
+
+  // Закрытие при клике по ссылке или кнопке внутри меню
+  mobileElements.forEach((el) => {
+    el.addEventListener("click", () => {
+      closeMenu();
+    });
+  });
+
+  // Закрытие по Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+      closeMenu();
+    }
+  });
+})();
